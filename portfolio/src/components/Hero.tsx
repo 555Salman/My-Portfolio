@@ -77,20 +77,22 @@ export default function Hero() {
             </motion.h1>
 
             {/* Typing animation tagline */}
-            <motion.div variants={fadeUp} className="h-16 sm:h-12 mb-4 flex items-start flex-wrap gap-x-2">
-              <span className="text-xl sm:text-2xl text-muted">Software Engineer |{" "}</span>
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={textIndex}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.4 }}
-                  className="text-xl sm:text-2xl text-primary font-medium"
-                >
-                  {typingTexts[textIndex]}
-                </motion.span>
-              </AnimatePresence>
+            <motion.div variants={fadeUp} className="mb-4">
+              <span className="text-xl sm:text-2xl text-muted block mb-1">Software Engineer</span>
+              <div className="h-8 sm:h-9 relative overflow-hidden">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={textIndex}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    transition={{ duration: 0.4 }}
+                    className="text-xl sm:text-2xl text-primary font-medium absolute inset-0"
+                  >
+                    {typingTexts[textIndex]}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
             </motion.div>
 
             <motion.p
